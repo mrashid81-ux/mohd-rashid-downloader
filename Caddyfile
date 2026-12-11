@@ -1,0 +1,10 @@
+{$DOMAIN} {
+	reverse_proxy app:10000
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+	request_body {
+		max_size 1MB
+	}
+}
