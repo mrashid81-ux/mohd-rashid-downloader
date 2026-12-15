@@ -10,3 +10,4 @@ python3 -c "from huggingface_hub import snapshot_download as s; s('KlingTeam/Liv
 python3 -c "from rembg import new_session; new_session('u2net')" >/dev/null
 pip install -q insightface
 mkdir -p /opt/faceswap && python3 -c "from huggingface_hub import hf_hub_download as d; d('ezioruan/inswapper_128.onnx', 'inswapper_128.onnx', local_dir='/opt/faceswap')" >/dev/null
+python3 -c "from huggingface_hub import hf_hub_download as d; d('facefusion/models-3.0.0', 'gfpgan_1.4.onnx', local_dir='/opt/faceswap')" >/dev/null
