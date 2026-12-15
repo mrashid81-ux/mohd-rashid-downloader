@@ -24,10 +24,9 @@ Workflow:
    running Wan2.2-Animate or MimicMotion. Not set up yet: the user must make the account
    and verify a phone number first; the API token goes only in the credential card, never in chat.
 
-Tools are installed by the cloud environment's setup script (see `reel-maker/setup_env.sh`).
+Tools are installed by the setup script of the cloud environment "mohd-rashid-downloader" (copy in `reel-maker/setup_env.sh`). Start new sessions on that environment. If a tool is missing, run `bash reel-maker/setup_env.sh`.
 Claude cannot name a song from its sound: ask the user for the song name shown under the reel.
 
 ## Repository state
 - `main` holds the original downloader site (app.py, Dockerfile, Caddyfile, setup.sh, cloud-init.yaml).
-- Branch `claude/optimistic-clarke-eca0wb` deleted those files at the user's request, then added
-  `reel-maker/`, the caveman skill and this file. The user said to leave the deleted files alone for now.
+- Reel tools, the caveman skill and this file were added on branch `claude/optimistic-clarke-eca0wb` (PR to `main`).
