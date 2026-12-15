@@ -6,6 +6,11 @@
   or any outside service (AI sites, connectors, file hosts) without asking the user first. Delete inputs when the job is done.
 - Free tools first. Suggest a paid tool only as the last option, after saying which free ones were tried.
 
+# Private memory
+
+At the start of every session, attach the private repo `mrashid81-ux/claude-brain` (add_repo) and read its
+`MEMORY.md`. Personal details live there, never in this public repo. Update it when something changes.
+
 # Project memory
 
 ## Reel work (main use right now)
