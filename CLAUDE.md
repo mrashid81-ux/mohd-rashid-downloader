@@ -26,6 +26,10 @@ Workflow:
    running Wan2.2-Animate or MimicMotion. Not set up yet: the user must make the account
    and verify a phone number first; the API token goes only in the credential card, never in chat.
 
+Reels made of ONE still photo with moving lyric words: use `reel-maker/overlay_transfer.py`
+(it lifts the moving words/glow off the reel and lays them on the user's photo). Keep any kept strip
+narrow so the old person in the reel never shows on the user's photo.
+
 Tools are installed by the setup script of the cloud environment "mohd-rashid-downloader" (copy in `reel-maker/setup_env.sh`). Start new sessions on that environment. If a tool is missing, run `bash reel-maker/setup_env.sh`.
 Claude cannot name a song from its sound: ask the user for the song name shown under the reel.
 
