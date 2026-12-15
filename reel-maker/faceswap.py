@@ -77,8 +77,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("reel")
     ap.add_argument("-o", "--output", default="swapped.mp4")
-    ap.add_argument("--man")
-    ap.add_argument("--woman")
+    ap.add_argument("--man", nargs="+", help="one or more photos of the man")
+    ap.add_argument("--woman", nargs="+", help="one or more photos of the woman")
     ap.add_argument("--enhance", type=float, default=0.75, help="0 = off, 1 = full face sharpening")
     ap.add_argument("--color", type=float, default=0.6, help="0 = off, 1 = full colour match to the scene")
     ap.add_argument("--min-size", type=int, default=36, help="skip faces smaller than this many pixels")
@@ -90,11 +90,18 @@ def main():
     swapper = insightface.model_zoo.get_model(f"{DIR}/inswapper_128.onnx", providers=["CPUExecutionProvider"])
     enhance = Enhancer() if args.enhance > 0 else None
 
-    def source(path):
-        faces = app.get(cv2.imread(path))
-        if not faces:
-            raise SystemExit(f"No face found in {path}")
-        return max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1]))
+    def source(paths):
+        """Average the identity of several photos: the new face looks more like the person."""
+        found = []
+        for path in paths:
+            faces = app.get(cv2.imread(path))
+            if not faces:
+                raise SystemExit(f"No face found in {path}")
+            found.append(max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])))
+        best = found[0]
+        avg = unit(np.mean([unit(f.normed_embedding) for f in found], axis=0))
+        best.embedding = avg * np.linalg.norm(best.embedding)
+        return best
 
     src = {"M": source(args.man) if args.man else None, "F": source(args.woman) if args.woman else None}
 
@@ -147,12 +154,17 @@ def main():
         prev = cur
     track_person = []
     for tr in tracks:
-        score = np.zeros(2)
-        for face in tr:
-            score += np.array([float(unit(face.normed_embedding) @ c) for c in cents])
-            score[gender_of[face.sex]] += 0.08
-        track_person.append(int(np.argmax(score)))
+        men = sum(1 for f in tr if f.sex == "M")
+        women = len(tr) - men
+        if men != women:
+            track_person.append(gender_of["M" if men > women else "F"])
+        else:
+            score = sum(np.array([float(unit(f.normed_embedding) @ c) for c in cents]) for f in tr)
+            track_person.append(int(np.argmax(score)))
     print("people:", {who[k]: int((lab == k).sum()) for k in (0, 1)}, "faces,", len(tracks), "tracks", flush=True)
+    for t, tr in enumerate(tracks):  # report, so a wrong pick can be spotted
+        first = next(i for i, fl in enumerate(faces) if any(id(f) == id(tr[0]) for f in fl))
+        print(f"  track {t}: from {first / fps:.1f}s, {len(tr)} frames -> {who[track_person[t]]}", flush=True)
 
     # pass 2: swap, sharpen, match colour
     tmp = Path(args.output).with_suffix(".silent.mp4")
