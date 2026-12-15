@@ -2,6 +2,8 @@
 
 - Use the `caveman` skill (`.claude/skills/caveman`) for every reply in this repository, to save tokens.
 - Reply in the user's language (Hindi when the user writes in Hindi). The user is not technical and often uses a phone: give plain steps.
+- Privacy first: the user's photos, videos and data stay private. Never upload them to a public place, a public repo,
+  or any outside service (AI sites, connectors, file hosts) without asking the user first. Delete inputs when the job is done.
 - Free tools first. Suggest a paid tool only as the last option, after saying which free ones were tried.
 
 # Project memory
