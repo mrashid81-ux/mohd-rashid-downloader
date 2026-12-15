@@ -35,6 +35,10 @@ Reels made of ONE still photo with moving lyric words: use `reel-maker/overlay_t
 (it lifts the moving words/glow off the reel and lays them on the user's photo). Keep any kept strip
 narrow so the old person in the reel never shows on the user's photo.
 
+Reels from film scenes with a man and a woman: BEST is `bash reel-maker/faceswap_pro.sh REEL OUT "MAN photos" "WOMAN photos"`
+(FaceFusion, hyperswap 256 + occlusion mask + GFPGAN; about 3 min per second of video on CPU). Fallback: `reel-maker/faceswap.py --man A.jpg [A2.jpg] --woman B.jpg [B2.jpg]`
+(InsightFace inswapper, CPU, about 15 s per second of video). Needs clear, front-facing face photos.
+
 Tools are installed by the setup script of the cloud environment "mohd-rashid-downloader" (copy in `reel-maker/setup_env.sh`). Start new sessions on that environment. If a tool is missing, run `bash reel-maker/setup_env.sh`.
 Claude cannot name a song from its sound: ask the user for the song name shown under the reel.
 
