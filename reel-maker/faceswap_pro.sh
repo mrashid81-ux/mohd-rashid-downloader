@@ -3,7 +3,7 @@
 # Usage: bash faceswap_pro.sh REEL OUT.mp4 "MAN1.jpg MAN2.jpg" "WOMAN1.jpg WOMAN2.jpg"
 # Pass 1 swaps every man's face, pass 2 every woman's. Hairs, hands and lighting are kept.
 set -e
-REEL=$(realpath "$1"); OUT=$(realpath -m "$2"); MAN=$3; WOMAN=$4
+REEL=$(realpath "$1"); OUT=$(realpath -m "$2"); MAN=$(realpath $3); WOMAN=$(realpath $4)
 FF=/opt/facefusion
 [ -d $FF ] || git clone -q --depth 1 https://github.com/facefusion/facefusion.git $FF
 COMMON="--processors face_swapper face_enhancer --face-swapper-model hyperswap_1a_256 \
@@ -12,7 +12,7 @@ COMMON="--processors face_swapper face_enhancer --face-swapper-model hyperswap_1
  --execution-providers cpu --execution-thread-count $(nproc) --output-video-quality 95 --log-level error"
 TMP="${OUT%.mp4}.men.mp4"
 cd $FF
-python3 facefusion.py headless-run -s $(realpath $MAN) -t "$REEL" -o "$TMP" --face-selector-gender male $COMMON
-python3 facefusion.py headless-run -s $(realpath $WOMAN) -t "$TMP" -o "$OUT" --face-selector-gender female $COMMON
+python3 facefusion.py headless-run -s $MAN -t "$REEL" -o "$TMP" --face-selector-gender male $COMMON
+python3 facefusion.py headless-run -s $WOMAN -t "$TMP" -o "$OUT" --face-selector-gender female $COMMON
 rm -f "$TMP"
 echo "Done: $OUT"
